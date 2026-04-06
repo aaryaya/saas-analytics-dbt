@@ -1,6 +1,6 @@
 # SaaS Analytics dbt Project
 
-A production-grade dbt project for SaaS business analytics. Transforms raw subscription, customer, and invoice data into actionable revenue and product metrics.
+A dbt project for SaaS business analytics. Transforms raw subscription, customer, and invoice data into actionable revenue and product metrics.
 
 **Stack:** dbt, BigQuery, SQL
 
