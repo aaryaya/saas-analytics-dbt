@@ -28,6 +28,7 @@ This project demonstrates end-to-end data engineering practices:
 
 ## 🏗️ Project Structure
 
+```
 saas_analytics/
 ├── models/
 │   ├── staging/              # Raw data cleanup
@@ -36,25 +37,33 @@ saas_analytics/
 │   │   ├── stg_subscriptions.sql
 │   │   ├── stg_invoices.sql
 │   │   └── schema.yml        # Staging tests
+│   │
 │   ├── intermediate/         # Business logic transformation
 │   │   ├── int_subscriptions_enriched.sql
 │   │   └── int_monthly_metrics.sql
+│   │
 │   └── marts/                # Analytics-ready tables
 │       ├── finance/
 │       │   ├── fct_monthly_revenue.sql
 │       │   └── dim_customer_ltv.sql
+│       │
 │       ├── product/
 │       │   └── fct_plan_analysis.sql
+│       │
 │       └── schema.yml        # Mart documentation
+│
 ├── tests/                    # Custom data quality tests
 ├── macros/                   # Reusable SQL functions
 ├── data/                     # Seed data (CSVs)
 │   ├── customers.csv
 │   ├── subscriptions.csv
 │   └── invoices.csv
-├── dbt_project.yml          # dbt configuration
-├── profiles.yml             # BigQuery connection
+│
+├── dbt_project.yml           # dbt configuration
+├── profiles.yml              # BigQuery connection
 └── README.md
+```
+
 
 ---
 
@@ -232,17 +241,20 @@ tests:
 ## 📈 Sample Outputs
 
 ### Monthly Revenue Trend
+```
 month_date    | mrr      | arpu   | churn_rate | mrr_growth
 2023-01-01    | $2,695   | $449   | 0%         | NULL
 2023-02-01    | $2,496   | $416   | 33.33%     | -7.38%
 2023-03-01    | $2,894   | $384   | 0%         | 15.94%
+```
 
 ### Customer LTV Segments
+```
 customer_segment | count | avg_ltv
 High Value       | 3     | $8,450
 Mid Value        | 4     | $1,750
 Low Value        | 3     | $495
-
+```
 ---
 
 ## 🔄 Data Refresh Schedule
