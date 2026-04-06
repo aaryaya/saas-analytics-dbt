@@ -1,0 +1,76 @@
+version: 2
+
+models:
+     - name: stg_customers
+       description: Cleaned customer data from raw sources
+       columns:
+         - name: customer_id
+           description: Unique customer identifier
+           tests:
+             - unique
+             - not_null
+         - name: company_name
+           description: Customer company name
+           tests:
+             - not_null
+         - name: signup_date
+           description: Date customer signed up
+           tests:
+             - not_null
+         - name: country
+           description: Customer country
+
+     - name: stg_subscriptions
+       description: Cleaned subscription records
+       columns:
+         - name: subscription_id
+           description: Unique subscription identifier
+           tests:
+             - unique
+             - not_null
+         - name: customer_id
+           description: Foreign key to customers
+           tests:
+             - not_null
+             - relationships:
+                 to: ref('stg_customers')
+                 field: customer_id
+         - name: plan_name
+           description: Subscription plan type
+           tests:
+             - not_null
+             - accepted_values:
+                 values: ['Starter', 'Pro', 'Enterprise']
+         - name: monthly_amount
+           description: Monthly subscription cost
+           tests:
+             - not_null
+         - name: start_date
+           description: Subscription start date
+           tests:
+             - not_null
+
+     - name: stg_invoices
+       description: Cleaned invoice records
+       columns:
+         - name: invoice_id
+           description: Unique invoice identifier
+           tests:
+             - unique
+             - not_null
+         - name: subscription_id
+           description: Foreign key to subscriptions
+           tests:
+             - not_null
+             - relationships:
+                 to: ref('stg_subscriptions')
+                 field: subscription_id
+         - name: amount
+           description: Invoice amount in USD
+           tests:
+             - not_null
+         - name: status
+           description: Invoice payment status
+           tests:
+             - accepted_values:
+                 values: ['draft', 'sent', 'paid', 'overdue', 'cancelled']

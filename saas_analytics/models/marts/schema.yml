@@ -1,0 +1,94 @@
+version: 2
+
+models:
+     - name: fct_monthly_revenue
+       description: |
+         Monthly revenue metrics for the SaaS business.
+         Tracks MRR, churn, customer count, and month-over-month growth.
+         This is the primary table for revenue reporting and forecasting.
+       columns:
+         - name: year
+           description: Calendar year
+         - name: month
+           description: Month number (1-12)
+         - name: month_date
+           description: First day of the month
+         - name: active_customers
+           description: Count of distinct customers with active subscriptions
+         - name: total_subscriptions
+           description: Total number of active subscriptions
+         - name: mrr
+           description: Monthly Recurring Revenue - sum of all active subscription amounts
+         - name: arpu
+           description: Average Revenue Per User - MRR divided by active customer count
+         - name: churned_subscriptions
+           description: Number of subscriptions that ended this month
+         - name: churn_rate_pct
+           description: Percentage of subscriptions that churned (0-100)
+         - name: previous_mrr
+           description: MRR from the previous month for comparison
+         - name: mrr_growth_pct
+           description: Month-over-month MRR growth percentage
+
+     - name: dim_customer_ltv
+       description: |
+         Customer dimension table with Lifetime Value calculations.
+         One row per customer. Used for customer segmentation and profiling.
+         Includes plan mix and estimated LTV based on subscription history.
+       columns:
+         - name: customer_id
+           description: Unique customer identifier
+           tests:
+             - unique
+             - not_null
+         - name: company_name
+           description: Customer company name
+         - name: country
+           description: Customer country
+         - name: first_subscription_date
+           description: Date of first subscription
+         - name: last_churn_date
+           description: Date of most recent subscription cancellation
+         - name: total_subscriptions
+           description: Total number of subscriptions this customer has had
+         - name: total_monthly_value
+           description: Sum of all monthly subscription amounts
+         - name: estimated_ltv
+           description: |
+             Estimated Lifetime Value.
+             Calculated as: (sum of monthly amounts) × (average subscription days) / 30
+         - name: starter_count
+           description: Number of Starter plan subscriptions
+         - name: pro_count
+           description: Number of Pro plan subscriptions
+         - name: enterprise_count
+           description: Number of Enterprise plan subscriptions
+         - name: customer_segment
+           description: Customer value segment (High/Mid/Low) based on LTV
+
+     - name: fct_plan_analysis
+       description: |
+         Plan performance metrics.
+         Analyzes subscription volumes, revenue, and tenure by plan type and status.
+         Used for product strategy and plan optimization.
+       columns:
+         - name: plan_name
+           description: Subscription plan (Starter, Pro, Enterprise)
+         - name: subscription_status
+           description: Current status (Active or Churned)
+         - name: subscription_count
+           description: Number of subscriptions for this plan/status combination
+         - name: customer_count
+           description: Number of unique customers
+         - name: total_monthly_amount
+           description: Total monthly revenue for this plan/status
+         - name: avg_monthly_amount
+           description: Average monthly amount per subscription
+         - name: avg_subscription_days
+           description: Average subscription tenure in days
+         - name: earliest_subscription
+           description: Date of earliest subscription for this plan
+         - name: latest_subscription
+           description: Date of most recent subscription for this plan
+         - name: status_distribution_pct
+           description: Percentage of subscriptions in each status for this plan

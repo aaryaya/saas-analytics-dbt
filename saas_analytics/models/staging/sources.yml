@@ -1,0 +1,55 @@
+version: 2
+
+sources:
+  - name: raw_saas
+    database: saas-analytics-dbt
+    schema: saas_analytics_dev_seeds
+    description: Raw SaaS operational data
+    tables:
+      - name: customers
+        description: Core customer information
+        columns:
+          - name: customer_id
+            description: Unique customer identifier
+          - name: company_name
+            description: Customer company name
+          - name: signup_date
+            description: Date customer signed up
+          - name: country
+            description: Customer country
+
+      - name: subscriptions
+        description: Customer subscription records
+        columns:
+          - name: subscription_id
+            description: Unique subscription identifier
+          - name: customer_id
+            description: Foreign key to customers
+          - name: plan_name
+            description: Subscription plan
+          - name: monthly_amount
+            description: Monthly subscription cost in USD
+          - name: start_date
+            description: Subscription start date
+          - name: end_date
+            description: Subscription end date
+          - name: is_active
+            description: Whether subscription is currently active
+
+      - name: invoices
+        description: Billing and invoice records
+        columns:
+          - name: invoice_id
+            description: Unique invoice identifier
+          - name: subscription_id
+            description: Foreign key to subscriptions
+          - name: amount
+            description: Invoice amount in USD
+          - name: invoice_date
+            description: Date invoice was created
+          - name: due_date
+            description: Date payment is due
+          - name: paid_date
+            description: Date payment was received
+          - name: status
+            description: Invoice status

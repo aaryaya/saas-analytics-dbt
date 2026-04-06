@@ -1,0 +1,11 @@
+customer_id,company_name,signup_date,country
+1,TechCorp Inc,2023-01-15,US
+2,Digital Solutions Ltd,2023-02-20,UK
+3,CloudFirst Corp,2023-03-10,US
+4,DataDriven Systems,2023-04-05,Canada
+5,Innovation Labs,2023-05-12,Australia
+6,Global Tech Partners,2023-06-01,Germany
+7,Future Systems Inc,2023-07-22,US
+8,Smart Analytics Co,2023-08-30,UK
+9,NextGen Software,2023-09-14,US
+10,Enterprise Solutions Ltd,2023-10-18,France
